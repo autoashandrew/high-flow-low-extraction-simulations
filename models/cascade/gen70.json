@@ -1,0 +1,77 @@
+{
+ "domain": {
+  "type": "cube",
+  "side_length": 1.0,
+  "random_seed": 42
+ },
+ "network": {
+  "mode": "tree",
+  "target_terminal_count": 70,
+  "root": {
+   "start": [
+    0.49,
+    -0.49,
+    -0.49
+   ],
+   "direction": [
+    -0.49,
+    0.49,
+    0.49
+   ]
+  }
+ },
+ "growth": {
+  "n_closest_vessels": 2,
+  "n_points": 50,
+  "ignore_collisions": true,
+  "allow_inside_vessels": true,
+  "n_equal_bifurcations": null,
+  "enabled": true
+ },
+ "simulation": {
+  "fluid": "blood",
+  "build_fluid": "blood",
+  "qin_target_ul_min": 100.0,
+  "concentration_solver": "topdown",
+  "distance_sample_count": 10000,
+  "sample_mode": "random",
+  "tissue_accel": "auto",
+  "geometry_only": false
+ },
+ "settings": {
+  "kirchhoff": {
+   "solver": "tree",
+   "bc_mode": "legacy_equal_terminal_flow"
+  },
+  "hematocrit": {
+   "model": "pries_secomb",
+   "flow_iterations": 2
+  },
+  "oxygen": {
+   "network_transport_accel": "auto",
+   "junction_oxygen_balance": "total_content",
+   "blood_convective_hematocrit": "discharge",
+   "vmax_mm": 0.001,
+   "k_m_mm": 0.005,
+   "solute_diffusivity": 2.41e-05,
+   "finite_radius_o2_terms": "both",
+   "lumen_wall_closure": "graetz"
+  },
+  "cext": {
+   "accel_mode": "auto",
+   "frozen_accel_mode": "auto",
+   "vess_coupling_accel": "anderson"
+  },
+  "tissue": {
+   "accel_mode": "auto",
+   "nearest_vessels": 250
+  }
+ },
+ "outputs": {
+  "overwrite": true,
+  "out_dir": "../../runs/gen70",
+  "prefix": "gen70",
+  "write_paraview": true,
+  "save_network": true
+ }
+}

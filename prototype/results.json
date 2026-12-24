@@ -1,0 +1,108 @@
+{
+ "calibration": {
+  "baseline_sigma_over_MTT": 1.155,
+  "target_sigma_patient_prior": 1.1,
+  "k_patient": 1.375,
+  "k_healthy_for_E085_at_sigma039": 2.199,
+  "implied_k_ratio_patient_over_healthy": 0.625,
+  "CaO2_content_mL_per_L": 197.8,
+  "baseline_E": 0.542,
+  "baseline_VO2": 3150.0,
+  "baseline_CO_Lmin": 29.38
+ },
+ "conditions": {
+  "baseline": {
+   "sigma_median": 1.155,
+   "sigma_IQR": [
+    1.059,
+    1.336
+   ],
+   "surface_ratio_median": 1.0,
+   "E_median": 0.533,
+   "E_IQR": [
+    0.499,
+    0.576
+   ],
+   "peak_VO2_median": 3100,
+   "peak_VO2_pct_vs_baseline": -1.6,
+   "flow_cost_2000_median_Lmin": 18.96,
+   "flow_cost_pct_vs_baseline": 1.6
+  },
+  "even": {
+   "sigma_median": 1.025,
+   "sigma_IQR": [
+    0.947,
+    1.194
+   ],
+   "surface_ratio_median": 1.277,
+   "E_median": 0.623,
+   "E_IQR": [
+    0.582,
+    0.659
+   ],
+   "peak_VO2_median": 3621,
+   "peak_VO2_pct_vs_baseline": 15.0,
+   "flow_cost_2000_median_Lmin": 16.23,
+   "flow_cost_pct_vs_baseline": -13.0
+  },
+  "uneven": {
+   "sigma_median": 1.723,
+   "sigma_IQR": [
+    1.563,
+    1.873
+   ],
+   "surface_ratio_median": 1.16,
+   "E_median": 0.442,
+   "E_IQR": [
+    0.417,
+    0.473
+   ],
+   "peak_VO2_median": 2566,
+   "peak_VO2_pct_vs_baseline": -18.5,
+   "flow_cost_2000_median_Lmin": 22.9,
+   "flow_cost_pct_vs_baseline": 22.8
+  }
+ },
+ "sigma_sweep": [
+  {
+   "sigma_ratio": 0.39,
+   "E_at_patient_k": 0.713,
+   "E_at_patient_k_x130_surface": 0.794
+  },
+  {
+   "sigma_ratio": 0.6,
+   "E_at_patient_k": 0.673,
+   "E_at_patient_k_x130_surface": 0.748
+  },
+  {
+   "sigma_ratio": 0.8,
+   "E_at_patient_k": 0.627,
+   "E_at_patient_k_x130_surface": 0.696
+  },
+  {
+   "sigma_ratio": 1.0,
+   "E_at_patient_k": 0.579,
+   "E_at_patient_k_x130_surface": 0.641
+  },
+  {
+   "sigma_ratio": 1.16,
+   "E_at_patient_k": 0.542,
+   "E_at_patient_k_x130_surface": 0.599
+  },
+  {
+   "sigma_ratio": 1.3,
+   "E_at_patient_k": 0.509,
+   "E_at_patient_k_x130_surface": 0.561
+  },
+  {
+   "sigma_ratio": 1.5,
+   "E_at_patient_k": 0.466,
+   "E_at_patient_k_x130_surface": 0.512
+  },
+  {
+   "sigma_ratio": 1.8,
+   "E_at_patient_k": 0.408,
+   "E_at_patient_k_x130_surface": 0.446
+  }
+ ]
+}

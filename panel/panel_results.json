@@ -1,0 +1,186 @@
+{
+ "calibration": {
+  "k_patient": 1.375,
+  "k_healthy": 2.199,
+  "sigma_patient": 1.155
+ },
+ "rows": [
+  {
+   "drug": "BASELINE (no drug)",
+   "sigma": 1.155,
+   "E": 0.542,
+   "peak_VO2": 3150,
+   "VO2_pct": 0.0,
+   "flow_cost_Lmin": 18.65,
+   "flow_cost_pct": 0.0,
+   "anchor": "measured"
+  },
+  {
+   "drug": "Sulodexide - small (s x0.90, d 10%)",
+   "sigma": 1.04,
+   "E": 0.583,
+   "peak_VO2": 3390,
+   "VO2_pct": 7.6,
+   "flow_cost_Lmin": 17.34,
+   "flow_cost_pct": -7.1,
+   "anchor": "judgement grid; human glycocalyx data exist for class"
+  },
+  {
+   "drug": "Sulodexide - moderate (s x0.75, d 25%)",
+   "sigma": 0.866,
+   "E": 0.647,
+   "peak_VO2": 3763,
+   "VO2_pct": 19.4,
+   "flow_cost_Lmin": 15.62,
+   "flow_cost_pct": -16.3,
+   "anchor": "judgement grid (Dec 1 primary scenario)"
+  },
+  {
+   "drug": "Sulodexide - large (s x0.50, d 50%)",
+   "sigma": 0.578,
+   "E": 0.754,
+   "peak_VO2": 4381,
+   "VO2_pct": 39.1,
+   "flow_cost_Lmin": 13.41,
+   "flow_cost_pct": -28.1,
+   "anchor": "judgement grid, upper end"
+  },
+  {
+   "drug": "Endocalyx Pro - as sulodexide-small",
+   "sigma": 1.04,
+   "E": 0.583,
+   "peak_VO2": 3390,
+   "VO2_pct": 7.6,
+   "flow_cost_Lmin": 17.34,
+   "flow_cost_pct": -7.1,
+   "anchor": "UNANCHORED: no human recovery data; ceiling = sulodexide"
+  },
+  {
+   "drug": "Endocalyx Pro - half sulodexide-moderate",
+   "sigma": 1.005,
+   "E": 0.595,
+   "peak_VO2": 3455,
+   "VO2_pct": 9.7,
+   "flow_cost_Lmin": 17.01,
+   "flow_cost_pct": -8.8,
+   "anchor": "UNANCHORED scenario"
+  },
+  {
+   "drug": "Statin (s x0.78, d 30%)",
+   "sigma": 0.901,
+   "E": 0.645,
+   "peak_VO2": 3747,
+   "VO2_pct": 19.0,
+   "flow_cost_Lmin": 15.68,
+   "flow_cost_pct": -15.9,
+   "anchor": "ANCHORED: Meuwese 2009 glycocalyx ~33% of deficit recovered"
+  },
+  {
+   "drug": "Pentoxifylline (s x0.78, d 12%)",
+   "sigma": 0.901,
+   "E": 0.621,
+   "peak_VO2": 3607,
+   "VO2_pct": 14.5,
+   "flow_cost_Lmin": 16.29,
+   "flow_cost_pct": -12.7,
+   "anchor": "Dec 1 league mapping; PAD tissue-O2 signal only"
+  },
+  {
+   "drug": "Aspirin+heparin - modest (s x0.90)",
+   "sigma": 1.04,
+   "E": 0.569,
+   "peak_VO2": 3309,
+   "VO2_pct": 5.1,
+   "flow_cost_Lmin": 17.76,
+   "flow_cost_pct": -4.8,
+   "anchor": "UNANCHORED: patency->sigma judgement, new in this panel"
+  },
+  {
+   "drug": "Aspirin+heparin - strong (s x0.80)",
+   "sigma": 0.924,
+   "E": 0.597,
+   "peak_VO2": 3471,
+   "VO2_pct": 10.2,
+   "flow_cost_Lmin": 16.93,
+   "flow_cost_pct": -9.3,
+   "anchor": "UNANCHORED scenario"
+  },
+  {
+   "drug": "Midodrine (s x0.88, sigma leg only)",
+   "sigma": 1.016,
+   "E": 0.575,
+   "peak_VO2": 3342,
+   "VO2_pct": 6.1,
+   "flow_cost_Lmin": 17.58,
+   "flow_cost_pct": -5.7,
+   "anchor": "Dec 1 mapping; preload leg NOT in this frame (understated)"
+  },
+  {
+   "drug": "Tadalafil - benefit sign (d 15%)",
+   "sigma": 1.155,
+   "E": 0.561,
+   "peak_VO2": 3261,
+   "VO2_pct": 3.5,
+   "flow_cost_Lmin": 18.02,
+   "flow_cost_pct": -3.4,
+   "anchor": "No human anchor in phenotype; modelled both ways Dec 1"
+  },
+  {
+   "drug": "Tadalafil - harm sign (s x1.15)",
+   "sigma": 1.328,
+   "E": 0.502,
+   "peak_VO2": 2920,
+   "VO2_pct": -7.3,
+   "flow_cost_Lmin": 20.13,
+   "flow_cost_pct": 7.9,
+   "anchor": "Malignant-CTH sensitivity"
+  },
+  {
+   "drug": "BPC-157 - even growth +30% (prototype net)",
+   "sigma": null,
+   "E": 0.623,
+   "peak_VO2": 3621,
+   "VO2_pct": 15.0,
+   "flow_cost_Lmin": 16.23,
+   "flow_cost_pct": -13.0,
+   "anchor": "pattern scenario, no drug data"
+  },
+  {
+   "drug": "BPC-157 - uneven growth +30% (prototype net)",
+   "sigma": null,
+   "E": 0.442,
+   "peak_VO2": 2566,
+   "VO2_pct": -18.5,
+   "flow_cost_Lmin": 22.9,
+   "flow_cost_pct": 22.8,
+   "anchor": "pattern scenario, no drug data"
+  },
+  {
+   "drug": "BPC-157 - null in quiescent tissue",
+   "sigma": null,
+   "E": 0.542,
+   "peak_VO2": 3150,
+   "VO2_pct": 0.0,
+   "flow_cost_Lmin": 18.96,
+   "flow_cost_pct": 0.0,
+   "anchor": "Brcic 2009 context-dependence"
+  }
+ ],
+ "ranked": [
+  "Sulodexide - large (s x0.50, d 50%)",
+  "Sulodexide - moderate (s x0.75, d 25%)",
+  "Statin (s x0.78, d 30%)",
+  "BPC-157 - even growth +30% (prototype net)",
+  "Pentoxifylline (s x0.78, d 12%)",
+  "Aspirin+heparin - strong (s x0.80)",
+  "Endocalyx Pro - half sulodexide-moderate",
+  "Sulodexide - small (s x0.90, d 10%)",
+  "Endocalyx Pro - as sulodexide-small",
+  "Midodrine (s x0.88, sigma leg only)",
+  "Aspirin+heparin - modest (s x0.90)",
+  "Tadalafil - benefit sign (d 15%)",
+  "BPC-157 - null in quiescent tissue",
+  "Tadalafil - harm sign (s x1.15)",
+  "BPC-157 - uneven growth +30% (prototype net)"
+ ]
+}
