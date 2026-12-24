@@ -1,6 +1,6 @@
 # PK-Sim / MoBi (Open Systems Pharmacology) — PBPK carrier assessment for BPC-157
 
-**Date:** 2026-12-24 · **Working dir:** `~/workspace/bpc157-prototype/external/pksim/` only
+**Date:** 2026-12-24 · **Working dir:** `external/pksim/` only
 **Verdict: BLOCKED** — no route to a real execution exists in this environment, and every
 route was checked and attempted where an attempt was possible. No simulation was run.
 No output below is fabricated; every failure is quoted from an actual command.
@@ -144,7 +144,7 @@ Any one of:
    snapshot-authored model — can then be loaded with `loadSimulation()` and run with
    `runSimulations()` headlessly. This VM could become such a machine only with
    system-level installs (R, .NET) that were out of scope here.
-3. **The user's desktop 'shaman' or any machine where R + .NET can be installed freely**
+3. **The user's desktop 'a local workstation' or any machine where R + .NET can be installed freely**
    would work via route 2, subject to the same Ubuntu-version caveat — but note that
    even a successful install only solves the *software* problem; §4's parameter problem
    (no human BPC-157 PK data) remains the binding constraint on any result.

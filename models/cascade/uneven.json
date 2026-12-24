@@ -8,7 +8,7 @@
   "mode": "simple",
   "simple": {
    "mode": "custom",
-   "path": "/home/hatch/workspace/bpc157-prototype/external/cascade/exp/uneven.csv"
+   "path": "networks/uneven.csv"
   }
  },
  "growth": {

@@ -1,5 +1,5 @@
 # 3-Layer Prototype: Capillary Growth Pattern → Extraction → Whole-Body VO2
-**Built and run Dec 24, 2026, locally (shaman unreachable). Prototype v0.1 — pattern pricing, NOT a BPC-157 efficacy model.**
+**Built and run Dec 24, 2026, locally (a local workstation unreachable). Prototype v0.1 — pattern pricing, NOT a BPC-157 efficacy model.**
 
 ## Question
 If an angiogenic agent (BPC-157 is the candidate that prompted this) grew +30% more

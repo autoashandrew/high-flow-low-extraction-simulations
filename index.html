@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High Flow, Low Extraction — Simulation Results</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF5EC;--ink:#2B2118;--muted:#7A6A58;--orange:#E86A2C;--orange2:#C94F16;--card:#FFFDF9;--line:#EADBC8}
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+.hero{background:linear-gradient(135deg,#F59E4C,#E86A2C 55%,#C94F16);color:#fff;padding:44px 22px 30px}
+.hero h1{margin:0 0 6px;font-size:30px;font-weight:800}.hero p{margin:0;opacity:.92;max-width:760px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:-18px 0 26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(120,70,20,.06)}
+.stat b{font-size:22px;display:block}.stat span{color:var(--muted);font-size:12.5px}
+h2{font-size:21px;margin:30px 0 8px}h3{font-size:16px;margin:18px 0 6px}
+p,li{line-height:1.55;font-size:15px}.small{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:640px){.sliders{grid-template-columns:1fr}}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.out{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px}.out div b{font-size:24px;display:block}
+button.preset{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;margin:3px;cursor:pointer;font-family:inherit;font-size:13px}
+button.preset:hover{border-color:var(--orange)}
+.bar{cursor:pointer}.bar:hover{opacity:.82}
+#detail{min-height:86px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+img.fig{width:100%;border-radius:10px;border:1px solid var(--line)}
+.warn{background:#FDEEE3;border:1px solid #F3C39A;border-radius:12px;padding:12px 16px;font-size:14px}
+.legend span{margin-right:14px;font-size:13px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style></head><body>
+<div class="hero"><h1>High Flow, Low Extraction — Simulations</h1>
+<p>What would each candidate intervention be <i>worth</i> for a heart that delivers 150% of predicted flow but extracts only 0.54 of the oxygen — if it did what it claims? Scenario pricing from mechanistic models, with the evidence anchor shown next to every number.</p></div>
+<div class="wrap">
+<div class="stats">
+<div class="stat"><b>29.4 L/min</b><span>peak cardiac output (~150% predicted)</span></div>
+<div class="stat"><b>3,150 mL/min</b><span>peak VO₂ (114% predicted)</span></div>
+<div class="stat"><b>0.542</b><span>peak extraction (healthy ≈ 0.85)</span></div>
+<div class="stat"><b>σ/MTT 1.10</b><span>transit-time heterogeneity (healthy ≈ 0.39)</span></div>
+</div>
+
+<h2>Try it: the two levers</h2>
+<p>Every scenario in this project reduces to two levers. <b>σ</b> is flow maldistribution — how unevenly blood is shared among capillaries. <b>k</b> is exchange capacity — how much oxygen each capillary can hand over (the glycocalyx / diffusion leg). Drag the sliders, or tap a medication preset, and the calibrated extraction model reprices it live.</p>
+<div class="card">
+<div class="sliders">
+<div><label>Flow maldistribution, σ × <b id="sv">1.00</b> (patient 1.155 → healthy 0.39)</label>
+<input type="range" id="sigma" min="0.34" max="1.30" step="0.01" value="1"></div>
+<div><label>Diffusion gap closed, <b id="dv">0%</b> (k from patient toward healthy)</label>
+<input type="range" id="dclose" min="0" max="0.60" step="0.01" value="0"></div>
+</div>
+<div class="out">
+<div>Extraction<b id="oE">0.542</b></div>
+<div>Peak VO₂<b id="oV">3,150</b></div>
+<div>vs baseline<b id="oP">+0.0%</b></div>
+<div>Flow cost at fixed work<b id="oF">18.7 L/min</b></div>
+</div>
+<div style="margin-top:12px" id="presets"></div>
+<p class="small">Gamma-CTH frame: E = 1 − (1 + kθ)<sup>−α</sup>, α = 1/σ², θ = σ² (MTT-normalised), k<sub>patient</sub> = 1.375, k<sub>healthy</sub> = 2.199. VO₂ scales with E at fixed cardiac output (Fick).</p>
+</div>
+
+<h2>The medication panel, ranked</h2>
+<p> Fifteen scenarios priced in the same frame. Colour = how the number is anchored. Click any bar for its mechanism and evidence.</p>
+<div class="legend"><span><i class="dot" style="background:#2E7D32"></i>Human-anchored</span><span><i class="dot" style="background:#2471A3"></i>Judgement mapping</span><span><i class="dot" style="background:#B9770E"></i>Unanchored scenario</span><span><i class="dot" style="background:#7D3C98"></i>Pattern scenario</span><span><i class="dot" style="background:#C0392B"></i>Negative</span></div>
+<div class="card"><div id="chart"></div><div id="detail"><p class="small">Click a bar…</p></div></div>
+
+<h2>Why pattern beats count</h2>
+<p>In CASCADE's vessel-resolved oxygen solver, the same average vessel density gives opposite tissue outcomes depending on geography. Clustered growth over-perfuses the near side and starves the far side — far-half tissue O₂ falls from 0.073 to 0.002 — while the <i>mean</i> barely moves. An average is exactly the wrong thing to watch.</p>
+<img class="fig" src="results/figs/cascade_maps.png" alt="CASCADE tissue oxygen maps">
+<p class="small">Left: even growth. Centre: clustered growth + shunts. Right: even growth with the diffusion leg improved 25% (the glycocalyx-drug proxy — the largest single-leg gain CASCADE produced, +12.4% mean tissue O₂).</p>
+
+<h2>Which models ran</h2>
+<div class="card"><table>
+<tr><th>Model</th><th>Status</th><th>Headline</th></tr>
+<tr><td>3-layer prototype (this page's engine)</td><td>✅ ran</td><td>Even +30% growth +15.0% VO₂; clustered −18.5%</td></tr>
+<tr><td>CASCADE (vessel-resolved O₂)</td><td>✅ ran</td><td>Pattern decides tissue oxygenation at fixed density</td></tr>
+<tr><td>Microvessel Chaste (angiogenesis)</td><td>✅ ran</td><td>Emergent growth was even (CV 0.04) under a broad VEGF field — pattern risk is configuration-dependent</td></tr>
+<tr><td>AngioABM (VEGFR2 / Dll4-Notch)</td><td>✅ ran</td><td>+50% VEGFR2 → signalling unchanged: VEGF-limited, not receptor-limited</td></tr>
+<tr><td>rbc-oxy (CTH)</td><td>✅ ran</td><td>Patient heterogeneity costs 17.8% extraction vs 2.7% healthy — pure shunting</td></tr>
+<tr><td>WoundSim · eNOS CellML</td><td>✅ ran</td><td>Growth factor is the healing switch; NO output scales with eNOS level</td></tr>
+<tr><td>numPTI · PK-Sim</td><td>❌ blocked</td><td>No loadable network input; no Linux route / no drug PK inputs exist</td></tr>
+</table></div>
+
+<div class="warn"><b>Read this before quoting any number:</b> these are scenario prices, not predictions. Each bar answers "if this drug moved σ and k by the stated amount, what would that be worth?" — no bar establishes that the drug moves them. One frame caveat: this CTH frame prices σ-correction ~3× higher than the patient's whole-body Twin v3 model did; the full report (<i>results/PANEL.md</i>) shows both frames side by side.</div>
+
+<p class="small" style="margin-top:22px">Full methods, run logs and reproduction steps: see the repository README and <i>results/</i>. Patient data: the companion site repo <i>autoashandrew/high-flow-low-extraction</i>.</p>
+</div>
+<script>
+const KPAT=1.375, KHEALTH=2.199, SIG0=1.155, E0=0.542, VO20=3150, CO=29.38, CONTENT=VO20/(CO*E0);
+function extraction(s,k){ if(s<1e-6) return 1-Math.exp(-k); const a=1/(s*s), th=s*s; return 1-Math.pow(1+k*th,-a); }
+function price(sm,dc){ const s=SIG0*sm, k=KPAT+dc*(KHEALTH-KPAT), E=extraction(s,k);
+  return {s,E,vo2:CO*CONTENT*E,fc:2000/(CONTENT*E)}; }
+const sEl=document.getElementById('sigma'), dEl=document.getElementById('dclose');
+function upd(){ const r=price(+sEl.value,+dEl.value);
+  document.getElementById('sv').textContent=(+sEl.value).toFixed(2);
+  document.getElementById('dv').textContent=Math.round(dEl.value*100)+'%';
+  document.getElementById('oE').textContent=r.E.toFixed(3);
+  document.getElementById('oV').textContent=Math.round(r.vo2).toLocaleString();
+  const p=r.vo2/VO20*100-100; const oP=document.getElementById('oP');
+  oP.textContent=(p>=0?'+':'')+p.toFixed(1)+'%'; oP.style.color=p<0?'#C0392B':'#2E7D32';
+  document.getElementById('oF').textContent=r.fc.toFixed(1)+' L/min'; }
+sEl.addEventListener('input',upd); dEl.addEventListener('input',upd); upd();
+
+const DATA=[{"name": "Sulodexide - small (s x0.90, d 10%)", "fam": "Sulodexide", "vo2": 7.6, "E": 0.583, "vo2abs": 3390, "fc": -7.1, "anchor": "judgement grid; human glycocalyx data exist for class", "mech": "Glycocalyx restoration: tightens flow distribution (\u03c3\u2193) and recovers diffusion capacity (k\u2191 toward healthy).", "sigma": 1.04}, {"name": "Sulodexide - moderate (s x0.75, d 25%)", "fam": "Sulodexide", "vo2": 19.4, "E": 0.647, "vo2abs": 3763, "fc": -16.3, "anchor": "judgement grid (Dec 1 primary scenario)", "mech": "Glycocalyx restoration: tightens flow distribution (\u03c3\u2193) and recovers diffusion capacity (k\u2191 toward healthy).", "sigma": 0.866}, {"name": "Sulodexide - large (s x0.50, d 50%)", "fam": "Sulodexide", "vo2": 39.1, "E": 0.754, "vo2abs": 4381, "fc": -28.1, "anchor": "judgement grid, upper end", "mech": "Glycocalyx restoration: tightens flow distribution (\u03c3\u2193) and recovers diffusion capacity (k\u2191 toward healthy).", "sigma": 0.578}, {"name": "Endocalyx Pro - as sulodexide-small", "fam": "Endocalyx Pro", "vo2": 7.6, "E": 0.583, "vo2abs": 3390, "fc": -7.1, "anchor": "UNANCHORED: no human recovery data; ceiling = sulodexide", "mech": "Supplement marketed on the same glycocalyx leg as sulodexide. No human recovery data \u2014 rows are ceilings, not estimates.", "sigma": 1.04}, {"name": "Endocalyx Pro - half sulodexide-moderate", "fam": "Endocalyx Pro", "vo2": 9.7, "E": 0.595, "vo2abs": 3455, "fc": -8.8, "anchor": "UNANCHORED scenario", "mech": "Supplement marketed on the same glycocalyx leg as sulodexide. No human recovery data \u2014 rows are ceilings, not estimates.", "sigma": 1.005}, {"name": "Statin (s x0.78, d 30%)", "fam": "Statin", "vo2": 19.0, "E": 0.645, "vo2abs": 3747, "fc": -15.9, "anchor": "ANCHORED: Meuwese 2009 glycocalyx ~33% of deficit recovered", "mech": "Glycocalyx recovery measured in humans (Meuwese 2009: ~33% of the deficit recovered in 8 weeks). The panel\u2019s only human-anchored row.", "sigma": 0.901}, {"name": "Pentoxifylline (s x0.78, d 12%)", "fam": "Pentoxifylline", "vo2": 14.5, "E": 0.621, "vo2abs": 3607, "fc": -12.7, "anchor": "Dec 1 league mapping; PAD tissue-O2 signal only", "mech": "Red-cell deformability / rheology: modelled as \u03c3 improvement with a small diffusion gain.", "sigma": 0.901}, {"name": "Aspirin+heparin - modest (s x0.90)", "fam": "Aspirin+heparin", "vo2": 5.1, "E": 0.569, "vo2abs": 3309, "fc": -4.8, "anchor": "UNANCHORED: patency->sigma judgement, new in this panel", "mech": "Antiplatelet + anticoagulant patency: modelled as \u03c3-only. Unanchored \u2014 and the most testable claim here (NIRS on/off would show \u03c3 move or not).", "sigma": 1.04}, {"name": "Aspirin+heparin - strong (s x0.80)", "fam": "Aspirin+heparin", "vo2": 10.2, "E": 0.597, "vo2abs": 3471, "fc": -9.3, "anchor": "UNANCHORED scenario", "mech": "Antiplatelet + anticoagulant patency: modelled as \u03c3-only. Unanchored \u2014 and the most testable claim here (NIRS on/off would show \u03c3 move or not).", "sigma": 0.924}, {"name": "Midodrine (s x0.88, sigma leg only)", "fam": "Midodrine", "vo2": 6.1, "E": 0.575, "vo2abs": 3342, "fc": -5.7, "anchor": "Dec 1 mapping; preload leg NOT in this frame (understated)", "mech": "Venoconstriction: \u03c3 leg only in this frame; its preload effect sits outside the model, so this row understates it.", "sigma": 1.016}, {"name": "Tadalafil - benefit sign (d 15%)", "fam": "Tadalafil", "vo2": 3.5, "E": 0.561, "vo2abs": 3261, "fc": -3.4, "anchor": "No human anchor in phenotype; modelled both ways Dec 1", "mech": "NO-pathway vasodilation: sign unresolved \u2014 modelled both ways, benefit (+d) and harm (\u03c3\u2191, malignant CTH).", "sigma": 1.155}, {"name": "Tadalafil - harm sign (s x1.15)", "fam": "Tadalafil", "vo2": -7.3, "E": 0.502, "vo2abs": 2920, "fc": 7.9, "anchor": "Malignant-CTH sensitivity", "mech": "NO-pathway vasodilation: sign unresolved \u2014 modelled both ways, benefit (+d) and harm (\u03c3\u2191, malignant CTH).", "sigma": 1.328}, {"name": "BPC-157 - even growth +30% (prototype net)", "fam": "BPC-157", "vo2": 15.0, "E": 0.623, "vo2abs": 3621, "fc": -13.0, "anchor": "pattern scenario, no drug data", "mech": "Angiogenic peptide (VEGFR2 up-regulation in injured tissue). Priced as pure growth-pattern scenarios from the network prototype \u2014 pattern, not pharmacology.", "sigma": null}, {"name": "BPC-157 - uneven growth +30% (prototype net)", "fam": "BPC-157", "vo2": -18.5, "E": 0.442, "vo2abs": 2566, "fc": 22.8, "anchor": "pattern scenario, no drug data", "mech": "Angiogenic peptide (VEGFR2 up-regulation in injured tissue). Priced as pure growth-pattern scenarios from the network prototype \u2014 pattern, not pharmacology.", "sigma": null}, {"name": "BPC-157 - null in quiescent tissue", "fam": "BPC-157", "vo2": 0.0, "E": 0.542, "vo2abs": 3150, "fc": 0.0, "anchor": "Brcic 2009 context-dependence", "mech": "Angiogenic peptide (VEGFR2 up-regulation in injured tissue). Priced as pure growth-pattern scenarios from the network prototype \u2014 pattern, not pharmacology.", "sigma": null}];
+const PRESETS=[['Sulodexide moderate',0.75,0.25],['Sulodexide large',0.50,0.50],['Statin',0.78,0.30],
+['Pentoxifylline',0.78,0.12],['Aspirin+heparin strong',0.80,0],['Midodrine (σ leg)',0.88,0],
+['Tadalafil harm sign',1.15,0],['Baseline',1,0]];
+const pw=document.getElementById('presets');
+PRESETS.forEach(([n,sm,dc])=>{ const b=document.createElement('button'); b.className='preset'; b.textContent=n;
+  b.onclick=()=>{ sEl.value=sm; dEl.value=dc; upd(); }; pw.appendChild(b); });
+
+function cat(r){ if(r.vo2<0) return '#C0392B'; if(/ANCHORED:/.test(r.anchor)) return '#2E7D32';
+  if(/UNANCHORED/.test(r.anchor)) return '#B9770E'; if(/pattern scenario/.test(r.anchor)||/context-dependence/.test(r.anchor)) return '#7D3C98'; return '#2471A3'; }
+const rows=[...DATA].sort((a,b)=>b.vo2-a.vo2);
+const W=Math.min(920,document.getElementById('chart').clientWidth||920), bh=26, H=rows.length*(bh+5)+30;
+const x=d3.scaleLinear().domain([Math.min(-20,d3.min(rows,d=>d.vo2)-2), d3.max(rows,d=>d.vo2)+4]).range([250,W-46]);
+const svg=d3.select('#chart').append('svg').attr('width',W).attr('height',H).attr('style','max-width:100%');
+svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',4).attr('y2',H-24).attr('stroke','#999');
+rows.forEach((r,i)=>{ const y=6+i*(bh+5);
+  svg.append('text').attr('x',244).attr('y',y+bh/2+4).attr('text-anchor','end').attr('font-size',11.5).text(r.name.length>44?r.name.slice(0,43)+'…':r.name);
+  svg.append('rect').attr('class','bar').attr('x',Math.min(x(0),x(r.vo2))).attr('y',y)
+    .attr('width',Math.abs(x(r.vo2)-x(0))).attr('height',bh).attr('rx',5).attr('fill',cat(r))
+    .on('click',()=>show(r));
+  svg.append('text').attr('x',r.vo2>=0?x(r.vo2)+6:x(r.vo2)-6).attr('y',y+bh/2+4)
+    .attr('text-anchor',r.vo2>=0?'start':'end').attr('font-size',12).attr('font-weight',700)
+    .text((r.vo2>=0?'+':'')+r.vo2.toFixed(1)+'%'); });
+svg.append('text').attr('x',x(0)).attr('y',H-6).attr('text-anchor','middle').attr('font-size',11).attr('fill','#7A6A58').text('peak VO₂ change vs baseline (%)');
+function show(r){ document.getElementById('detail').innerHTML=
+  '<h3>'+r.name+'</h3><p>'+r.mech+'</p><p class="small">Extraction '+r.E.toFixed(3)+' · peak VO₂ '+r.vo2abs.toLocaleString()+
+  ' mL/min ('+(r.vo2>=0?'+':'')+r.vo2.toFixed(1)+'%) · flow cost '+(r.fc>=0?'+':'')+r.fc.toFixed(1)+'%<br>Anchor: '+r.anchor+'</p>'; }
+show(rows[0]);
+</script></body></html>

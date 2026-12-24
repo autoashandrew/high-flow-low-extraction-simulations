@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-24 · **Task:** run Arthur et al.'s virtual mouse hindlimb ischaemia model
 (*PLoS Comput Biol* 2026, 22(11):e1014970) for the BPC-157 prototype project.
-**Workdir:** `~/workspace/bpc157-prototype/external/numpti/` only.
+**Workdir:** `external/numpti/` only.
 
 ## Verdict: **BLOCKED** — build/run not attempted, two independent reasons
 
@@ -42,7 +42,7 @@ $ apt-cache policy qtbase5-dev qt6-base-dev libqt5widgets5 → (no output — ap
 $ ls /usr/lib/x86_64-linux-gnu/ | grep -i qt → (nothing)
 ```
 
-Python 3.12 / 4 cores / ~8 GB RAM per task brief; no docker; shaman unreachable
+Python 3.12 / 4 cores / ~8 GB RAM per task brief; no docker; a local workstation unreachable
 (not needed here). Session runs as root, but no system packages were installed:
 the task authorised apt only *without sudo*, and Qt was not installable from the
 available apt lists in any case.

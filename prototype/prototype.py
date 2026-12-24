@@ -1,6 +1,6 @@
 """
 3-layer prototype: capillary growth pattern -> extraction -> whole-body VO2
-Patient: Ash / Patient 1 — high-flow, low-extraction
+Patient: Patient 1 — high-flow, low-extraction
 Baseline calibration (from prior validated work, Dec 1-10):
   peak extraction 0.542 (twin) / 0.55 (iCPET), peak VO2 3150 mL/min,
   peak cardiac output 29.38 L/min, CTH sigma/MTT ~1.10 patient, ~0.39 healthy,
@@ -165,9 +165,9 @@ for sr in [0.39, 0.6, 0.8, 1.0, base_sigma, 1.3, 1.5, 1.8]:
 out["sigma_sweep"] = sweep
 print(json.dumps(out["calibration"], indent=1)); print(sweep)
 
-with open("/home/hatch/workspace/bpc157-prototype/results.json", "w") as f:
+with open("../results/prototype_results.json", "w") as f:
     json.dump(out, f, indent=1)
-np.savez("/home/hatch/workspace/bpc157-prototype/example_networks.npz",
+np.savez("example_networks.npz",
          **{f"{c}_x": example[c][0] for c in example},
          **{f"{c}_y": example[c][1] for c in example},
          **{f"{c}_Q": example[c][4] for c in example})

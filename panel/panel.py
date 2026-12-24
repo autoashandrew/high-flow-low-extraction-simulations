@@ -70,5 +70,5 @@ print("\nRANKED by peak VO2 %:")
 for i, r in enumerate(ranked, 1): print(f"{i:2d}. {r['drug']:38s} {r['VO2_pct']:+.1f}%  E={r['E']}")
 json.dump(dict(calibration=dict(k_patient=round(float(k_pat), 3), k_healthy=round(float(k_health), 3), sigma_patient=SIG),
                rows=rows, ranked=[r["drug"] for r in ranked]),
-          open("/home/hatch/workspace/bpc157-prototype/panel_results.json", "w"), indent=1)
+          open("../results/panel_results.json", "w"), indent=1)
 print("saved panel_results.json")

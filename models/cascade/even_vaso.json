@@ -8,7 +8,7 @@
   "mode": "simple",
   "simple": {
    "mode": "custom",
-   "path": "/home/hatch/workspace/bpc157-prototype/external/cascade/exp/even_vaso.csv"
+   "path": "networks/even_vaso.csv"
   }
  },
  "growth": {

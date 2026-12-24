@@ -1,5 +1,5 @@
 # Small verified models — run report
-**Date:** 2026-12-24 · **Location:** `~/workspace/bpc157-prototype/external/small-models/` only
+**Date:** 2026-12-24 · **Location:** `external/small-models/` only
 **Environment:** Linux VM, Python 3.12, one venv per model, no docker. All numbers below are verbatim program output (logs in `logs/`); nothing is estimated or reconstructed.
 **Patient inputs used:** gamma-CTH σ/MTT ≈ 1.10 (patient) vs ≈ 0.39 (healthy), from the sweep report.
 

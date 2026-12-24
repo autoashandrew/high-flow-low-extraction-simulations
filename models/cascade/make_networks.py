@@ -49,7 +49,7 @@ even = comb_network(
     riser_xs=[-0.36, -0.18, 0.0, 0.18, 0.36, 0.44],
     lateral_ys=[-0.36, -0.18, 0.0, 0.18, 0.36],
     z_levels=[-0.18, 0.09, 0.36, 0.45])
-write_csv("/home/hatch/workspace/bpc157-prototype/external/cascade/exp/even.csv", even)
+write_csv("networks/even.csv", even)
 
 # UNEVEN: risers clustered near inlet (x <= 0.0), only 2 sparse risers beyond;
 # z-levels compressed; plus 6 short wide shunts at the inlet.
@@ -60,4 +60,4 @@ uneven = comb_network(
     shunt_specs=[(0.06, 0.05, 0.05, 0.006), (0.05, 0.09, 0.03, 0.006),
                  (0.09, 0.03, 0.07, 0.006), (0.04, 0.06, 0.10, 0.006),
                  (0.10, 0.08, 0.02, 0.006), (0.03, 0.10, 0.06, 0.006)])
-write_csv("/home/hatch/workspace/bpc157-prototype/external/cascade/exp/uneven.csv", uneven)
+write_csv("networks/uneven.csv", uneven)
